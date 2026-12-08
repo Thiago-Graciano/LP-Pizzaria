@@ -1,0 +1,65 @@
+:root {
+  --char: #070505;
+  --ember: #1e1714;
+  --tomato: #e23b1e;
+  --mozz: #fffcf6;
+  --crust: #f2b33d;
+  --ink: #1a1310;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --pad: clamp(20px, 6.6vw, 96px);
+  --section-y: clamp(88px, 10vw, 140px);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--char);
+  color: var(--mozz);
+  font: 400 16px/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, blockquote, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--crust); outline-offset: 3px; }
+
+/* Bricolage tem eixo de tamanho óptico: no 96 o desenho fica mais condensado e marcante. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'opsz' 96;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+.lead { font-size: 18px; line-height: 1.55; opacity: 0.75; max-width: 40ch; }
+.light { background: var(--mozz); color: var(--ink); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 28px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-enter), background-color 0.25s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn[data-variant='tomato'] { background: var(--tomato); color: var(--mozz); }
+.btn[data-variant='ghost'] { border-color: rgb(255 252 246 / 0.4); }
+.btn[data-variant='dark'] { background: var(--ink); color: var(--mozz); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

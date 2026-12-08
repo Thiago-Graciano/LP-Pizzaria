@@ -1,0 +1,10 @@
+.piece {
+  display: block;
+  width: var(--w);
+  aspect-ratio: var(--ratio);
+  border-radius: 50%;
+  background-size: var(--bg-size);
+  background-position: var(--bg-pos);
+  mix-blend-mode: lighten; /* o preto da foto some sobre o fundo escuro */
+  will-change: transform;
+}
