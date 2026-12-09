@@ -30,6 +30,10 @@ React 19 + TypeScript + Vite 8, GSAP 3 (ScrollTrigger, CustomEase, `@gsap/react`
 - Animar só `transform`, `opacity` e `clip-path`. Scroll lateral usa `ease: 'none'`.
 - Medidas que dependem da fonte ou do tamanho da tela são funções (recalculadas no refresh do ScrollTrigger). `motion.ts` já chama `ScrollTrigger.refresh()` quando as fontes terminam de carregar.
 
+## Arquivos gerados por script (não edite à mão)
+
+- `src/assets/images/ingredientes/*.webp` vêm de `tools/recortar_ingredientes.py`, que parte de `ingredientes.webp`. Essa foto não é importada pelo site, serve só de origem.
+
 ## Pendências
 
 - Trocar `brand.whatsapp` em `src/content.ts` pelo número real (hoje é `5500000000000`).
