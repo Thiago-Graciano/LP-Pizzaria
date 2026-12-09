@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties } from 'react'
+import { useRef } from 'react'
 import { Ingredient } from '../components/Ingredient'
 import { brand, hero, ingredients, order } from '../content'
 import { gsap, MEDIA, useGSAP } from '../lib/motion'
@@ -67,16 +67,17 @@ export function Hero() {
         </div>
 
         <p data-outro-title className={`display ${s.outroTitle}`}>{hero.outroTitle}</p>
-        {ingredients.map((ing) => (
-          <div key={ing.name} className={s.ingredient} data-ingredient data-side={ing.side} style={{ '--x': `${ing.at[0]}%`, '--y': `${ing.at[1]}%` } as CSSProperties}>
-            <Ingredient src={ing.image} size={ing.size} />
-          </div>
-        ))}
+        {/* Cada ingrediente fica junto da legenda dele: a foto em cima, o texto embaixo. */}
         <ul className={s.captions}>
           {ingredients.map((ing) => (
-            <li key={ing.name} data-caption data-side={ing.side}>
-              <strong className="display">{ing.name}</strong>
-              <span>{ing.text}</span>
+            <li key={ing.name} data-side={ing.side}>
+              <span data-ingredient data-side={ing.side} className={s.ingredient}>
+                <Ingredient src={ing.image} size={150} />
+              </span>
+              <div data-caption className={s.captionText}>
+                <strong className="display">{ing.name}</strong>
+                <span>{ing.text}</span>
+              </div>
             </li>
           ))}
         </ul>

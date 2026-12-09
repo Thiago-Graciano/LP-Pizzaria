@@ -15,7 +15,7 @@ import tomate from './assets/images/ingredientes/tomate.webp'
 import margherita from './assets/images/margherita.webp'
 import marinara from './assets/images/marinara.webp'
 import nera from './assets/images/nera.webp'
-import pizza from './assets/images/pizza.webp'
+import pizza from './assets/images/pizza-margherita.webp'
 import quattro from './assets/images/quattro-formaggi.webp'
 
 export const brand = {
@@ -38,14 +38,14 @@ export const hero = {
 }
 
 /**
- * Ingredientes em PNG/WebP com fundo transparente (recortados por tools/recortar_ingredientes.py).
- * `size` é a largura no hero (px) e `at` a posição no palco, em % da largura e altura.
+ * Ingredientes em WebP com fundo transparente (recortados por tools/recortar_ingredientes.py).
+ * `side` diz de que lado da pizza a legenda fica no hero.
  */
 export const ingredients = [
-  { name: 'Massa de 48 horas', text: 'Fermentação natural lenta. Leve, com a borda cheia de bolhas.', side: 'left', image: farinha, size: 180, at: [14, 23] },
-  { name: 'Tomate pelado italiano', text: 'Amassado à mão, só com sal. Nada de molho pronto.', side: 'left', image: tomate, size: 120, at: [14, 84] },
-  { name: 'Fior di latte', text: 'Muçarela fresca feita toda manhã por um laticínio da região.', side: 'right', image: mucarela, size: 150, at: [86, 23] },
-  { name: 'Manjericão da horta', text: 'Colhido no dia e colocado depois que a pizza sai do forno.', side: 'right', image: manjericao2, size: 140, at: [86, 84] },
+  { name: 'Massa de 48 horas', text: 'Fermentação natural lenta. Leve, com a borda cheia de bolhas.', side: 'left', image: farinha },
+  { name: 'Tomate pelado italiano', text: 'Amassado à mão, só com sal. Nada de molho pronto.', side: 'left', image: tomate },
+  { name: 'Fior di latte', text: 'Muçarela fresca feita toda manhã por um laticínio da região.', side: 'right', image: mucarela },
+  { name: 'Manjericão da horta', text: 'Colhido no dia e colocado depois que a pizza sai do forno.', side: 'right', image: manjericao2 },
 ] as const
 
 /** Peças extras para a "chuva" de ingredientes do fim da página. */

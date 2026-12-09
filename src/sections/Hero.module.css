@@ -34,9 +34,11 @@
   will-change: transform;
 }
 .outroTitle { font-size: clamp(36px, 4.4vw, 64px); text-align: center; }
-.ingredient { display: none; }
 .captions { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 32px 64px; }
-.captions li { display: grid; gap: 8px; }
+.captions li { display: grid; gap: 14px; }
+.ingredient { justify-self: start; }
+.ingredient img { width: auto; height: clamp(84px, 13svh, 128px); }
+.captionText { position: relative; display: grid; gap: 8px; }
 .captions strong { font-size: 24px; font-weight: 700; }
 .captions span { font-size: 15px; line-height: 1.5; opacity: 0.65; }
 
@@ -54,14 +56,15 @@
 :global(.motion) .stage { position: absolute; inset: 0; display: block; padding: 0; }
 :global(.motion) .pizza { position: absolute; top: 50%; left: 50%; margin: 0; translate: -50% -42%; }
 :global(.motion) .outroTitle { position: absolute; top: 104px; left: 50%; width: 90%; translate: -50% 0; }
-:global(.motion) .ingredient { position: absolute; top: var(--y); left: var(--x); display: block; translate: -50% -50%; }
 :global(.motion) .captions { position: absolute; inset: 0; display: block; pointer-events: none; }
-:global(.motion) .captions li { position: absolute; width: 270px; }
-:global(.motion) .captions li[data-side='left'] { left: var(--pad); text-align: right; }
+:global(.motion) .captions li { position: absolute; width: 270px; translate: 0 -50%; }
+:global(.motion) .captions li[data-side='left'] { left: var(--pad); justify-items: end; text-align: right; }
 :global(.motion) .captions li[data-side='right'] { right: var(--pad); }
+:global(.motion) .captions li[data-side='left'] .ingredient { justify-self: end; }
 :global(.motion) .captions li:nth-child(1), :global(.motion) .captions li:nth-child(3) { top: 37%; }
-:global(.motion) .captions li:nth-child(2), :global(.motion) .captions li:nth-child(4) { top: 63%; }
-:global(.motion) .captions li::after {
+:global(.motion) .captions li:nth-child(2), :global(.motion) .captions li:nth-child(4) { top: 74%; }
+/* Traço que liga a legenda à pizza, na altura do nome do ingrediente. */
+:global(.motion) .captionText::after {
   content: '';
   position: absolute;
   top: 16px;
@@ -70,16 +73,21 @@
   border-radius: 1px;
   background: var(--crust);
 }
-:global(.motion) .captions li[data-side='left']::after { right: -72px; }
-:global(.motion) .captions li[data-side='right']::after { left: -72px; }
+:global(.motion) li[data-side='left'] .captionText::after { right: -72px; }
+:global(.motion) li[data-side='right'] .captionText::after { left: -72px; }
 :global(.motion) .intro { position: absolute; left: 0; bottom: 0; }
 :global(.motion) .hours { position: absolute; right: 0; bottom: 0; text-align: right; }
 
 @media (max-width: 900px) {
-  :global(.motion) .captions { display: none; } /* no celular as legendas cobririam a pizza */
+  /* No celular as legendas cobririam a pizza: ficam só as fotos dos ingredientes, embaixo dela. */
+  :global(.motion) .captionText { display: none; }
+  :global(.motion) .captions li { width: auto; }
+  :global(.motion) .captions li[data-side='left'] { left: 10px; }
+  :global(.motion) .captions li[data-side='right'] { right: 10px; }
+  :global(.motion) .captions li:nth-child(1), :global(.motion) .captions li:nth-child(3) { top: 72%; }
+  :global(.motion) .captions li:nth-child(2), :global(.motion) .captions li:nth-child(4) { top: 86%; }
+  :global(.motion) .ingredient img { height: 68px; }
   :global(.motion) .pizza { top: 46%; width: 72vw; }
-  /* No celular as peças encolhem e não saem da tela. */
-  :global(.motion) .ingredient { left: clamp(48px, var(--x), calc(100% - 48px)); scale: 0.5; }
   :global(.motion) .hours { display: none; }
   .captions { grid-template-columns: 1fr; }
 }
