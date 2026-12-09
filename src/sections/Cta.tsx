@@ -1,19 +1,20 @@
 import { useRef } from 'react'
 import { Ingredient } from '../components/Ingredient'
-import { brand, cta, ingredients, order } from '../content'
+import { brand, cta, ingredientPieces, order } from '../content'
 import { gsap, MEDIA, useGSAP } from '../lib/motion'
 import { whatsappLink } from '../lib/whatsapp'
 import s from './Cta.module.css'
 
-// Cada peça da "chuva": qual ingrediente, tamanho, posição (%) e profundidade (0 = fundo, 1 = frente).
+// Cada peça da "chuva": qual recorte, largura (px), posição (%) e profundidade (0 = fundo, 1 = frente).
 const STORM = [
-  { ing: 1, size: 120, x: 4, y: 4, depth: 0.4 },
-  { ing: 2, size: 260, x: 34, y: 2, depth: 1 },
-  { ing: 0, size: 180, x: 70, y: 26, depth: 0.7 },
-  { ing: 1, size: 230, x: 0, y: 36, depth: 0.9 },
-  { ing: 3, size: 120, x: 52, y: 46, depth: 0.5 },
-  { ing: 2, size: 200, x: 50, y: 66, depth: 0.8 },
-  { ing: 3, size: 140, x: 6, y: 78, depth: 0.3 },
+  { image: ingredientPieces.manjericao3, size: 90, x: 4, y: 4, depth: 0.35 },
+  { image: ingredientPieces.mucarela2, size: 250, x: 36, y: 0, depth: 1 },
+  { image: ingredientPieces.tomate3, size: 190, x: 72, y: 24, depth: 0.75 },
+  { image: ingredientPieces.farinha, size: 260, x: -4, y: 34, depth: 0.55 },
+  { image: ingredientPieces.manjericao, size: 110, x: 48, y: 44, depth: 0.5 },
+  { image: ingredientPieces.tomate2, size: 200, x: 44, y: 64, depth: 0.9 },
+  { image: ingredientPieces.mucarela3, size: 120, x: 10, y: 76, depth: 0.3 },
+  { image: ingredientPieces.manjericao2, size: 150, x: 80, y: 70, depth: 0.65 },
 ] as const
 
 /** Ingredientes flutuando em profundidade: parallax no scroll e um leve desvio na direção do mouse. */
@@ -60,7 +61,7 @@ export function Cta() {
       <div className={s.storm} aria-hidden="true">
         {STORM.map((p, i) => (
           <div key={i} data-piece data-depth={p.depth} className={s.piece} style={{ left: `${p.x}%`, top: `${p.y}%`, zIndex: Math.round(p.depth * 10) }}>
-            <Ingredient crop={ingredients[p.ing].crop} size={p.size} className={p.depth < 0.5 ? s.far : ''} />
+            <Ingredient src={p.image} size={p.size} className={p.depth < 0.5 ? s.far : ''} />
           </div>
         ))}
       </div>

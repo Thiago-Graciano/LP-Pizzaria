@@ -2,7 +2,16 @@
 import diavola from './assets/images/diavola.webp'
 import forno from './assets/images/forno.webp'
 import funghi from './assets/images/funghi.webp'
-import ingredientes from './assets/images/ingredientes.webp'
+import farinha from './assets/images/ingredientes/farinha.webp'
+import manjericao2 from './assets/images/ingredientes/manjericao-2.webp'
+import manjericao3 from './assets/images/ingredientes/manjericao-3.webp'
+import manjericao from './assets/images/ingredientes/manjericao.webp'
+import mucarela2 from './assets/images/ingredientes/mucarela-2.webp'
+import mucarela3 from './assets/images/ingredientes/mucarela-3.webp'
+import mucarela from './assets/images/ingredientes/mucarela.webp'
+import tomate2 from './assets/images/ingredientes/tomate-2.webp'
+import tomate3 from './assets/images/ingredientes/tomate-3.webp'
+import tomate from './assets/images/ingredientes/tomate.webp'
 import margherita from './assets/images/margherita.webp'
 import marinara from './assets/images/marinara.webp'
 import nera from './assets/images/nera.webp'
@@ -29,21 +38,23 @@ export const hero = {
 }
 
 /**
- * Recortes da foto de ingredientes (fundo preto). `crop` é [x, y, largura, altura] em % da foto;
- * `at` é a posição no palco do hero, em % da largura e altura.
+ * Ingredientes em PNG/WebP com fundo transparente (recortados por tools/recortar_ingredientes.py).
+ * `size` é a largura no hero (px) e `at` a posição no palco, em % da largura e altura.
  */
-export const ingredientsPhoto = ingredientes
 export const ingredients = [
-  { name: 'Massa de 48 horas', text: 'Fermentação natural lenta. Leve, com a borda cheia de bolhas.', side: 'left', crop: [0, 55, 16, 26], at: [14, 29] },
-  { name: 'Tomate pelado italiano', text: 'Amassado à mão, só com sal. Nada de molho pronto.', side: 'left', crop: [25, 60, 23, 37], at: [14, 86] },
-  { name: 'Fior di latte', text: 'Muçarela fresca feita toda manhã por um laticínio da região.', side: 'right', crop: [53, 0, 27, 33], at: [86, 29] },
-  { name: 'Manjericão da horta', text: 'Colhido no dia e colocado depois que a pizza sai do forno.', side: 'right', crop: [60, 66, 17, 27], at: [86, 86] },
+  { name: 'Massa de 48 horas', text: 'Fermentação natural lenta. Leve, com a borda cheia de bolhas.', side: 'left', image: farinha, size: 180, at: [14, 23] },
+  { name: 'Tomate pelado italiano', text: 'Amassado à mão, só com sal. Nada de molho pronto.', side: 'left', image: tomate, size: 120, at: [14, 84] },
+  { name: 'Fior di latte', text: 'Muçarela fresca feita toda manhã por um laticínio da região.', side: 'right', image: mucarela, size: 150, at: [86, 23] },
+  { name: 'Manjericão da horta', text: 'Colhido no dia e colocado depois que a pizza sai do forno.', side: 'right', image: manjericao2, size: 140, at: [86, 84] },
 ] as const
+
+/** Peças extras para a "chuva" de ingredientes do fim da página. */
+export const ingredientPieces = { farinha, tomate, tomate2, tomate3, mucarela, mucarela2, mucarela3, manjericao, manjericao2, manjericao3 }
 
 export const menu = {
   title: 'Cardápio curto\ne bem feito.',
   lead: 'Seis sabores fixos e uma pizza da estação que muda todo mês. Todas com 35 cm e 8 fatias.',
-  hint: 'Passe o mouse no nome do sabor para ver a pizza saindo do forno.',
+  hint: 'Passe o mouse sobre um sabor para ver a pizza saindo do forno.',
   // `video` fica vazio até o cliente mandar os vídeos curtos (MP4 de 4 s, sem som). Até lá, mostra a foto.
   items: [
     { name: 'Margherita', price: 62, text: 'Tomate, fior di latte, manjericão e azeite.', preview: margherita, video: '' },

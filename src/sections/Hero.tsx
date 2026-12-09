@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { Ingredient } from '../components/Ingredient'
 import { brand, hero, ingredients, order } from '../content'
 import { gsap, MEDIA, useGSAP } from '../lib/motion'
@@ -8,14 +8,17 @@ import s from './Hero.module.css'
 const SLICES = 6
 const SLICE_ANGLE = 360 / SLICES
 
-/** Cunha de 60° do centro até além da borda (o border-radius corta o círculo). */
+/** Cada cunha invade a vizinha em meio grau: sem isso, o antialiasing do recorte desenha uma linha fina entre as fatias. */
+const OVERLAP = 0.5
+
+/** Cunha de 60° do centro até além da borda (a foto tem fundo transparente, então o círculo vem dela). */
 const wedge = (i: number) => {
   const pt = (deg: number) => {
     const r = (deg * Math.PI) / 180
     return `${50 + Math.cos(r) * 75}% ${50 + Math.sin(r) * 75}%`
   }
   const a = i * SLICE_ANGLE
-  return `polygon(50% 50%, ${pt(a)}, ${pt(a + SLICE_ANGLE / 2)}, ${pt(a + SLICE_ANGLE)})`
+  return `polygon(50% 50%, ${pt(a - OVERLAP)}, ${pt(a + SLICE_ANGLE / 2)}, ${pt(a + SLICE_ANGLE + OVERLAP)})`
 }
 
 /**
@@ -65,8 +68,8 @@ export function Hero() {
 
         <p data-outro-title className={`display ${s.outroTitle}`}>{hero.outroTitle}</p>
         {ingredients.map((ing) => (
-          <div key={ing.name} className={s.ingredient} data-ingredient data-side={ing.side} style={{ left: `${ing.at[0]}%`, top: `${ing.at[1]}%` }}>
-            <Ingredient crop={ing.crop} size={140} />
+          <div key={ing.name} className={s.ingredient} data-ingredient data-side={ing.side} style={{ '--x': `${ing.at[0]}%`, '--y': `${ing.at[1]}%` } as CSSProperties}>
+            <Ingredient src={ing.image} size={ing.size} />
           </div>
         ))}
         <ul className={s.captions}>
