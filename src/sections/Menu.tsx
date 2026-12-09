@@ -15,7 +15,9 @@ export function Menu() {
   const list = useRef<HTMLDivElement>(null)
   const card = useRef<HTMLDivElement>(null)
   const moveTo = useRef<(x: number, y: number) => void>(() => {})
-  const [active, setActive] = useState<number | null>(null)
+  // `last` guarda o último item mostrado, para o card sumir com a foto ainda dentro (e não vazio).
+  const [{ active, last }, setPreview] = useState<{ active: number | null; last: number }>({ active: null, last: 0 })
+  const setActive = (i: number | null) => setPreview((p) => ({ active: i, last: i ?? p.last }))
 
   useGSAP(() => {
     const x = gsap.quickTo(card.current, 'x', { duration: 0.4, ease: 'power3' })
@@ -37,7 +39,7 @@ export function Menu() {
     setActive(i)
   }
 
-  const item = active === null ? null : menu.items[active]
+  const item = menu.items[last]
 
   return (
     <section id="cardapio" className={`light ${s.section}`} aria-labelledby="cardapio-title">
@@ -47,11 +49,11 @@ export function Menu() {
       <div ref={list} className={s.wrap} onPointerMove={follow} onPointerLeave={() => setActive(null)}>
       <ul className={s.grid}>
         {menu.items.map((m, i) => (
-          <li key={m.name} className={s.item} data-active={active === i}>
+          // O hover vale para a linha inteira (nome, descrição e preço); teclado e toque usam o botão.
+          <li key={m.name} className={s.item} data-active={active === i} onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}>
             <button
               type="button"
               className={s.name}
-              onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}
               onClick={(e) => (active === i ? setActive(null) : anchorTo(e.currentTarget, i))}
               onFocus={(e) => anchorTo(e.currentTarget, i)}
               onBlur={() => setActive(null)}
@@ -66,10 +68,10 @@ export function Menu() {
         ))}
       </ul>
 
-        <div ref={card} className={s.preview} data-visible={item !== null} aria-hidden="true">
-          {item && (item.video
+        <div ref={card} className={s.preview} data-visible={active !== null} aria-hidden="true">
+          {item.video
             ? <video key={item.name} src={item.video} poster={item.preview} autoPlay muted loop playsInline />
-            : <img key={item.name} src={item.preview} alt="" />)}
+            : <img key={item.name} src={item.preview} alt="" />}
           <span className={s.chip}><i />Prévia de 4s</span>
           <span className={s.progress} />
         </div>
