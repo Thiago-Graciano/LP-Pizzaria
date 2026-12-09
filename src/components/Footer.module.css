@@ -1,0 +1,7 @@
+.footer { background: var(--ember); padding: 80px var(--pad) 48px;  }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px; padding-bottom: 56px; border-bottom: 1px solid rgb(255 252 246 / 0.12); }
+.logo { font-size: clamp(56px, 6vw, 72px); }
+.cols { display: flex; flex-wrap: wrap; gap: 48px 80px; font-size: 14px; }
+.cols li { opacity: 0.6; margin-top: 12px; }
+.colTitle { font-weight: 700; }
+.legal { margin-top: 48px; font-size: 13px; opacity: 0.5; }

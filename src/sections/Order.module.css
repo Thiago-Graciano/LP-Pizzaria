@@ -1,0 +1,10 @@
+.section { padding: var(--section-y) var(--pad); background: var(--tomato); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { display: grid; gap: 20px; align-content: start; padding: 36px; border-radius: 28px; background: var(--mozz); color: var(--ink); }
+.meta { font-size: 14px; font-weight: 600; color: var(--tomato); }
+.name { font-size: 48px; }
+.text { opacity: 0.7; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,93 @@
+.hero { position: relative; overflow: hidden; background: var(--char); }
+.title {
+  position: relative;
+  z-index: 0;
+  padding: 120px var(--pad) 0;
+  font-size: clamp(64px, 16vw, 240px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+}
+.glow {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  width: min(760px, 90vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tomato);
+  opacity: 0.35;
+  filter: blur(180px);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* Sem animação: a pizza, as legendas e o texto ficam um embaixo do outro. */
+.stage { position: relative; display: grid; justify-items: center; gap: 48px; padding: 0 var(--pad) 64px; }
+.pizza { position: relative; width: min(540px, 80vw); aspect-ratio: 1; margin-top: -8vw; }
+.slice {
+  position: absolute;
+  inset: 0;
+  background-size: 100%;
+  background-position: center;
+  will-change: transform;
+}
+.outroTitle { font-size: clamp(36px, 4.4vw, 64px); text-align: center; }
+.captions { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 32px 64px; }
+.captions li { display: grid; gap: 14px; }
+.ingredient { justify-self: start; }
+.ingredient img { width: auto; height: clamp(84px, 13svh, 128px); }
+.captionText { position: relative; display: grid; gap: 8px; }
+.captions strong { font-size: 24px; font-weight: 700; }
+.captions span { font-size: 15px; line-height: 1.5; opacity: 0.65; }
+
+.intro { position: relative; display: grid; gap: 24px; padding: 0 var(--pad) 72px; max-width: calc(400px + var(--pad)); }
+.lead { font-size: 17px; line-height: 1.5; opacity: 0.8; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.hours { display: grid; gap: 6px; padding: 0 var(--pad) 72px; font-size: 15px; opacity: 0.8; }
+.hours span { font-weight: 600; color: var(--crust); }
+.hours span { display: none; }
+:global(.motion) .hours span { display: block; }
+
+/* Com animação: tudo vira camadas sobre um palco do tamanho da tela. */
+:global(.motion) .hero { height: 100svh; }
+:global(.motion) .title { position: absolute; inset: 0 0 auto; padding-top: 96px; }
+:global(.motion) .stage { position: absolute; inset: 0; display: block; padding: 0; }
+:global(.motion) .pizza { position: absolute; top: 50%; left: 50%; margin: 0; translate: -50% -42%; }
+:global(.motion) .outroTitle { position: absolute; top: 104px; left: 50%; width: 90%; translate: -50% 0; }
+:global(.motion) .captions { position: absolute; inset: 0; display: block; pointer-events: none; }
+:global(.motion) .captions li { position: absolute; width: 270px; translate: 0 -50%; }
+:global(.motion) .captions li[data-side='left'] { left: var(--pad); justify-items: end; text-align: right; }
+:global(.motion) .captions li[data-side='right'] { right: var(--pad); }
+:global(.motion) .captions li[data-side='left'] .ingredient { justify-self: end; }
+:global(.motion) .captions li:nth-child(1), :global(.motion) .captions li:nth-child(3) { top: 37%; }
+:global(.motion) .captions li:nth-child(2), :global(.motion) .captions li:nth-child(4) { top: 74%; }
+/* Traço que liga a legenda à pizza, na altura do nome do ingrediente. */
+:global(.motion) .captionText::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  width: 56px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--crust);
+}
+:global(.motion) li[data-side='left'] .captionText::after { right: -72px; }
+:global(.motion) li[data-side='right'] .captionText::after { left: -72px; }
+:global(.motion) .intro { position: absolute; left: 0; bottom: 0; }
+:global(.motion) .hours { position: absolute; right: 0; bottom: 0; text-align: right; }
+
+@media (max-width: 900px) {
+  /* No celular as legendas cobririam a pizza: ficam só as fotos dos ingredientes, embaixo dela. */
+  :global(.motion) .captionText { display: none; }
+  :global(.motion) .captions li { width: auto; }
+  :global(.motion) .captions li[data-side='left'] { left: 10px; }
+  :global(.motion) .captions li[data-side='right'] { right: 10px; }
+  :global(.motion) .captions li:nth-child(1), :global(.motion) .captions li:nth-child(3) { top: 72%; }
+  :global(.motion) .captions li:nth-child(2), :global(.motion) .captions li:nth-child(4) { top: 86%; }
+  :global(.motion) .ingredient img { height: 68px; }
+  :global(.motion) .pizza { top: 46%; width: 72vw; }
+  :global(.motion) .hours { display: none; }
+  .captions { grid-template-columns: 1fr; }
+}
