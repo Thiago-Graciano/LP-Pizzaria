@@ -8,14 +8,17 @@ import s from './Hero.module.css'
 const SLICES = 6
 const SLICE_ANGLE = 360 / SLICES
 
-/** Cunha de 60° do centro até além da borda (o border-radius corta o círculo). */
+/** Cada cunha invade a vizinha em meio grau: sem isso, o antialiasing do recorte desenha uma linha fina entre as fatias. */
+const OVERLAP = 0.5
+
+/** Cunha de 60° do centro até além da borda (a foto tem fundo transparente, então o círculo vem dela). */
 const wedge = (i: number) => {
   const pt = (deg: number) => {
     const r = (deg * Math.PI) / 180
     return `${50 + Math.cos(r) * 75}% ${50 + Math.sin(r) * 75}%`
   }
   const a = i * SLICE_ANGLE
-  return `polygon(50% 50%, ${pt(a)}, ${pt(a + SLICE_ANGLE / 2)}, ${pt(a + SLICE_ANGLE)})`
+  return `polygon(50% 50%, ${pt(a - OVERLAP)}, ${pt(a + SLICE_ANGLE / 2)}, ${pt(a + SLICE_ANGLE + OVERLAP)})`
 }
 
 /**
@@ -64,16 +67,17 @@ export function Hero() {
         </div>
 
         <p data-outro-title className={`display ${s.outroTitle}`}>{hero.outroTitle}</p>
-        {ingredients.map((ing) => (
-          <div key={ing.name} className={s.ingredient} data-ingredient data-side={ing.side} style={{ left: `${ing.at[0]}%`, top: `${ing.at[1]}%` }}>
-            <Ingredient crop={ing.crop} size={140} />
-          </div>
-        ))}
+        {/* Cada ingrediente fica junto da legenda dele: a foto em cima, o texto embaixo. */}
         <ul className={s.captions}>
           {ingredients.map((ing) => (
-            <li key={ing.name} data-caption data-side={ing.side}>
-              <strong className="display">{ing.name}</strong>
-              <span>{ing.text}</span>
+            <li key={ing.name} data-side={ing.side}>
+              <span data-ingredient data-side={ing.side} className={s.ingredient}>
+                <Ingredient src={ing.image} size={150} />
+              </span>
+              <div data-caption className={s.captionText}>
+                <strong className="display">{ing.name}</strong>
+                <span>{ing.text}</span>
+              </div>
             </li>
           ))}
         </ul>

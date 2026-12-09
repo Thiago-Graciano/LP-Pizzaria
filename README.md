@@ -21,6 +21,7 @@ npm test
 - **Cores e fontes:** variáveis no topo de `src/styles/global.css`.
 - **Seções:** `src/sections/`, uma por arquivo, cada uma com seu CSS Module ao lado.
 - **Animações:** ficam dentro do `useGSAP` de cada seção. As curvas de easing e o registro dos plugins estão em `src/lib/motion.ts`.
+- **Ingredientes recortados:** `src/assets/images/ingredientes/` tem os ingredientes com fundo transparente, gerados de `ingredientes.webp` por `python3 tools/recortar_ingredientes.py` (precisa de `pip install pillow numpy scipy`). Para recortar outra peça, adicione a caixa em `PECAS` no script.
 
 ## Publicar na Cloudflare Pages
 

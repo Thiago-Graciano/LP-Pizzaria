@@ -9,6 +9,7 @@
   align-items: center;
   padding: 26px 0;
   border-top: 1px solid rgb(26 19 16 / 0.12);
+  cursor: pointer;
 }
 .name {
   display: inline-flex;

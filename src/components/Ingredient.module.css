@@ -1,10 +1,8 @@
 .piece {
   display: block;
-  width: var(--w);
-  aspect-ratio: var(--ratio);
-  border-radius: 50%;
-  background-size: var(--bg-size);
-  background-position: var(--bg-pos);
-  mix-blend-mode: lighten; /* o preto da foto some sobre o fundo escuro */
+  height: auto;
+  /* Sombra que segue o recorte: dá profundidade sem a caixa preta da foto. */
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.45));
+  user-select: none;
   will-change: transform;
 }
